@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Falco Scratch Card</title>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 40px; }
+    input, button { padding: 10px; margin: 10px; font-size: 16px; }
+    #card { display:none; margin-top: 30px; padding: 30px; background: #ddd; }
+    #prize { font-size: 24px; font-weight: bold; }
+  </style>
+</head>
+
+<body>
+
+<h2>🎉 Enter Your Invoice</h2>
+
+<input id="invoice" placeholder="Invoice Number">
+<button onclick="play()">Reveal Reward</button>
+
+<div id="card">
+  <h3>🎁 Your Prize</h3>
+  <div id="prize"></div>
+</div>
+
+<script>
+function play() {
+  const invoice = document.getElementById("invoice").value;
+
+  fetch("https://script.google.com/macros/s/AKfycbzrhi9iNm-mLdKAs0ZAJ3KETOZy2JjKUdKUaMPXpoiwFMmaqY9SHfAYWfCowIwHjT-kSA/exec", {
+    method: "POST",
+    body: JSON.stringify({ invoice: invoice })
+  })
+  .then(res => res.json())
+  .then(data => {
+
+    if (data.status === "OK") {
+      document.getElementById("card").style.display = "block";
+      document.getElementById("prize").innerText = data.prize;
+    }
+
+    else if (data.status === "USED") {
+      alert("Already claimed today.");
+    }
+
+    else {
+      alert("Invoice not found.");
+    }
+
+  });
+}
+</script>
+
+</body>
+</html>
